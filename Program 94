@@ -1,0 +1,48 @@
+# Stacks for undo and redo operations
+undo_stack = []
+redo_stack = []
+
+# Current text in editor
+current_text = ""
+
+def add_text(text):
+    global current_text
+    undo_stack.append(current_text)  # Save current state for undo
+    current_text += text
+    redo_stack.clear()  # Clear redo stack after a new operation
+    print(f"After adding: '{current_text}'")
+
+def delete_text(n):
+    global current_text
+    undo_stack.append(current_text)  # Save current state for undo
+    current_text = current_text[:-n]
+    redo_stack.clear()  # Clear redo stack after a new operation
+    print(f"After deleting: '{current_text}'")
+
+def undo():
+    global current_text
+    if undo_stack:
+        redo_stack.append(current_text)  # Save current state for redo
+        current_text = undo_stack.pop()
+        print(f"After undo: '{current_text}'")
+    else:
+        print("Nothing to undo!")
+
+def redo():
+    global current_text
+    if redo_stack:
+        undo_stack.append(current_text)  # Save current state for undo
+        current_text = redo_stack.pop()
+        print(f"After redo: '{current_text}'")
+    else:
+        print("Nothing to redo!")
+
+# Real-time simulation
+add_text("Python")
+add_text(" Programming")
+delete_text(11)
+undo()
+redo()
+undo()
+undo()
+redo()
